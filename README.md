@@ -8,3 +8,5 @@
 6. Les registres contenant la pression sont les registres 0xF7 à 0xF9. C'est le même format que pour la température.
 7. L'algorithme de calcul est celui ci-dessous : 
 <img width="1245" height="854" alt="image" src="https://github.com/user-attachments/assets/d7df761f-17ed-4b3e-ac0d-44f37e1b3bd9" />
+
+Pour le registre de configuration (ctrl_meas, 0xF4), on rentre la valeur 0x57 = 0b01010111 (010 règle l'oversampling de température à 2, 101 règle l'oversampling de pression à 16 et 11 met le capteur en mode normal).
