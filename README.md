@@ -10,3 +10,7 @@
 <img width="1245" height="854" alt="image" src="https://github.com/user-attachments/assets/d7df761f-17ed-4b3e-ac0d-44f37e1b3bd9" />
 
 Pour le registre de configuration (ctrl_meas, 0xF4), on rentre la valeur 0x57 = 0b01010111 (010 règle l'oversampling de température à 2, 101 règle l'oversampling de pression à 16 et 11 met le capteur en mode normal).
+
+<img width="657" height="250" alt="image" src="https://github.com/user-attachments/assets/c8eff6c3-a54e-4e6c-878b-c9bdc19610db" />
+
+<img width="692" height="396" alt="image" src="https://github.com/user-attachments/assets/bb9261d0-e4a7-45c5-b501-503788230096" />
