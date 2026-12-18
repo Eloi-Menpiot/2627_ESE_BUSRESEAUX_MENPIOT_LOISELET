@@ -21,9 +21,12 @@ extern I2C_HandleTypeDef hi2c1;
 #define BMP280_CTRL_VALUE 0x57          // T x2, P x16, normal mode
 #define PRINT_PERIOD_MS   500
 
+#define BMP280_REG_CONFIG  0xF5
+#define BMP280_CONFIG_VALUE 0xA0
+
 static uint16_t dig_T1; static int16_t dig_T2, dig_T3;
 static uint16_t dig_P1; static int16_t dig_P2, dig_P3, dig_P4, dig_P5,
-                                       dig_P6, dig_P7, dig_P8, dig_P9;
+dig_P6, dig_P7, dig_P8, dig_P9;
 static int32_t t_fine;
 static uint8_t initialized = 0;
 static uint32_t last_tick = 0;
@@ -42,14 +45,14 @@ static int reg_write(uint8_t reg, uint8_t val)
 }
 
 static int32_t compensate_T(int32_t adc_T)       // result in 0.01 degC
-{
+		{
 	int32_t var1, var2;
 	var1 = ((((adc_T >> 3) - ((int32_t)dig_T1 << 1))) * ((int32_t)dig_T2)) >> 11;
 	var2 = (((((adc_T >> 4) - (int32_t)dig_T1) * ((adc_T >> 4) - (int32_t)dig_T1)) >> 12)
 			* (int32_t)dig_T3) >> 14;
 	t_fine = var1 + var2;
 	return (t_fine * 5 + 128) >> 8;
-}
+		}
 
 static uint32_t compensate_P(int32_t adc_P)      // result in Pa, call after compensate_T
 {
@@ -75,6 +78,8 @@ static uint32_t compensate_P(int32_t adc_P)      // result in Pa, call after com
 int bmp280_init(void)
 {
 	uint8_t id, cfg, c[24];
+
+	if (reg_write(BMP280_REG_CONFIG, BMP280_CONFIG_VALUE)) return -1;
 
 	setvbuf(stdout, NULL, _IONBF, 0);
 	printf("\r\n=== BMP280 test ===\r\n");
@@ -127,7 +132,7 @@ void bmp280_process(void)
 	P = compensate_P(rawP);
 
 	printf("raw T=%ld P=%ld | T=%ld.%02ld C  P=%lu.%02lu hPa\r\n",
-		(long)rawT, (long)rawP,
-		(long)(T / 100), (long)(T % 100),
-		(unsigned long)(P / 100), (unsigned long)(P % 100));
+			(long)rawT, (long)rawP,
+			(long)(T / 100), (long)(T % 100),
+			(unsigned long)(P / 100), (unsigned long)(P % 100));
 }
