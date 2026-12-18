@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include "echo.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -101,7 +102,7 @@ int main(void)
 	MX_USART1_UART_Init();
 	MX_USART2_UART_Init();
 	/* USER CODE BEGIN 2 */
-
+	rx_init();
 	/* USER CODE END 2 */
 
 	/* Infinite loop */
@@ -109,8 +110,7 @@ int main(void)
 	while (1)
 	{
 		/* USER CODE END WHILE */
-		printf("Coucou");
-		HAL_Delay(500);
+		rx_process();
 		/* USER CODE BEGIN 3 */
 	}
 	/* USER CODE END 3 */
