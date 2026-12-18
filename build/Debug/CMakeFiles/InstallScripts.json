@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/ese/Documents/tp_bus/2627_ESE_BUSRESEAUX_MENPIOT_LOISELET/build/Debug/cmake_install.cmake",
-		"/home/ese/Documents/tp_bus/2627_ESE_BUSRESEAUX_MENPIOT_LOISELET/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
